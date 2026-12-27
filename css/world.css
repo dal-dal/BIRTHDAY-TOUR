@@ -1,0 +1,70 @@
+/* WORLD · cielo, scenari, strada, autobus, tappe, segreti */
+#viewport{position:fixed;inset:0;overflow:hidden;overflow:clip;touch-action:none;cursor:grab}
+#viewport:active{cursor:grabbing}
+#sky,#sky i,.halftone{position:absolute;inset:0}
+#sky i{opacity:0;transition:opacity 1.200s}
+#sky .z1{background:repeating-conic-gradient(from 0deg at 70% 78%,rgba(255,60,150,.13) 0 6deg,transparent 6deg 14deg),linear-gradient(#1b1040,#5a2388 55%,#ff5b8f)}
+#sky .z2{background:repeating-conic-gradient(from 0deg at 30% 78%,rgba(255,255,255,.12) 0 6deg,transparent 6deg 14deg),linear-gradient(#1a5a6b,#5fb5ab 55%,#e6efc4)}
+#sky .z3{background:repeating-conic-gradient(from 0deg at 60% 78%,rgba(255,214,10,.26) 0 6deg,transparent 6deg 14deg),linear-gradient(#7c2457,#f0592f 50%,#ffc43a)}
+#sky .z4{background:repeating-conic-gradient(from 0deg at 45% 78%,rgba(255,214,10,.2) 0 6deg,transparent 6deg 14deg),linear-gradient(#3a0616,#c4152a 50%,#ff8a1f)}
+#sky .z5{background:repeating-conic-gradient(from 0deg at 50% 78%,rgba(255,214,10,.08) 0 6deg,transparent 6deg 14deg),linear-gradient(#08050f,#2b1450 60%,#6b2a8f)}
+.zone1 #sky .z1,.zone2 #sky .z2,.zone3 #sky .z3,.zone4 #sky .z4,.zone5 #sky .z5{opacity:1}
+.halftone{background:radial-gradient(circle,rgba(18,13,20,.34) 1.500px,transparent 2px) 0 0/8px 8px;-webkit-mask:linear-gradient(#000,transparent 62%);mask:linear-gradient(#000,transparent 62%)}
+#scene{position:absolute;left:0;bottom:var(--lift);width:var(--vw);height:800px;transform:scale(var(--s));transform-origin:0 100%}
+.layer{position:absolute;left:0;bottom:178px;height:640px;width:calc(var(--vw) + 1600px);background-repeat:repeat-x;background-size:1600px 640px;opacity:0;visibility:hidden;transition:opacity 1s,visibility 1s;will-change:transform}
+.zone1 .z1,.zone2 .z2,.zone3 .z3,.zone4 .z4,.zone5 .z5{opacity:1;visibility:visible}
+#ground{position:absolute;left:0;bottom:-600px;width:100%;height:780px}
+.verge{position:absolute;inset:0 -10px auto;height:40px;border-top:6px solid var(--ink);background:#4a3a5c;transition:background 1s}
+.zone2 .verge{background:#3c7a4a}.zone3 .verge{background:#e88a3c}.zone4 .verge{background:#7d5a26}.zone5 .verge{background:#33204a}
+.road{position:absolute;left:0;top:38px;height:640px;width:calc(var(--vw) + 1600px);background-size:1600px 640px;will-change:transform}
+#ground::after{content:"";position:absolute;inset:200px 0 0;background:#2a2630}
+#objects{position:absolute;left:0;bottom:0;height:800px;will-change:transform}
+#objects>*{position:absolute}
+#objects button{border:0;background:none;padding:0;touch-action:none}
+
+/* AUTOBUS */
+#bus{position:absolute;left:var(--busx);bottom:46px;width:410px;height:244px;transform-origin:40% 100%;z-index:3;cursor:pointer;will-change:transform}
+#busArt svg{display:block;overflow:visible}
+.door{transform-box:fill-box;transition:transform .5s}.dl{transform-origin:0 50%}.dr{transform-origin:100% 50%}
+.doors .door{transform:scaleX(.16)}
+.fan{animation:bang .5s infinite alternate ease-in}
+@keyframes bang{to{transform:translate(5px,9px)}}
+.beam{opacity:0}.moving .beam{opacity:.8}
+#bus.honk #busArt{animation:hk .13s 3}@keyframes hk{50%{transform:scale(1.040,.95) translateY(5px)}}
+.puff{position:absolute;left:-6px;bottom:22px;width:34px;height:34px;border-radius:50%;background:var(--paper);border:4px solid var(--ink);opacity:0}
+.moving .puff{animation:puff .9s infinite}.moving .puff:nth-of-type(2){animation-delay:.3s}.moving .puff:nth-of-type(3){animation-delay:.6s}
+@keyframes puff{0%{opacity:1;transform:scale(.3)}100%{opacity:0;transform:translate(-90px,-40px) scale(1.300)}}
+
+/* TAPPE */
+.sign{height:300px}
+.sign b{position:relative;z-index:1;display:block;font:400 58px/1 var(--sign);text-align:center;background:var(--yellow);border:6px solid var(--ink);border-radius:12px;padding:14px 0;transform:rotate(-3deg)}
+.sign i{position:absolute;left:66px;top:40px;bottom:0;width:16px;background:#8b8496;border:4px solid var(--ink)}
+.bill{height:330px;background:var(--paper) radial-gradient(circle,rgba(18,13,20,.16) 1.500px,transparent 2px) 0 0/9px 9px;clip-path:var(--torn);padding:30px 28px;transform:rotate(2deg);display:flex;flex-direction:column;justify-content:space-between}
+.bill small{font:400 20px var(--sign);color:var(--red)}
+.bill h2{font:400 58px/.88 var(--metal);text-shadow:3px 3px 0 var(--red)}
+.bill p{font:400 21px/1.100 var(--hand)}.bill em{font:400 20px var(--sign);align-self:flex-start;background:var(--ink);color:var(--yellow);padding:3px 12px}
+.photo{background:#fff!important;border:5px solid var(--ink)!important;padding:10px 10px 0!important;transform:rotate(var(--r));transition:transform .2s;box-shadow:9px 9px 0 rgba(18,13,20,.55)}
+.photo::before{content:"";position:absolute;z-index:1;top:-20px;left:50%;width:92px;height:30px;margin-left:-46px;background:rgba(255,214,10,.85);transform:rotate(-4deg);clip-path:polygon(0 0,4% 20%,0 40%,4% 60%,0 80%,3% 100%,100% 100%,96% 75%,100% 50%,96% 25%,100% 0)}
+@media (hover:hover){.photo:hover{transform:rotate(0) scale(1.050);z-index:2}}
+.pic{position:relative;overflow:hidden;background:#d8cdb4;width:100%}
+.photo .pic{height:306px}.photo.tall .pic{height:334px}
+.photo img{width:100%;height:100%;object-fit:cover;object-position:var(--focus,50% 50%);display:block}
+.pic.missing{display:grid;place-items:center;font:400 17px var(--sign);background:repeating-linear-gradient(-45deg,var(--yellow) 0 18px,#ffe768 18px 36px);color:var(--ink)}
+.cap{display:block;font:400 23px/1.100 var(--hand);padding:7px 2px 9px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}.photo.tall .cap{font-size:18px}
+
+/* SEGRETI E PLETTRI */
+.egg{cursor:pointer;z-index:2}.egg svg{width:100%;height:auto;display:block;overflow:visible;animation:wob 2.600s infinite ease-in-out;transform-origin:50% 100%}
+@keyframes wob{50%{transform:rotate(3deg)}}
+.egg.hit svg{animation:hit .7s 2}
+@keyframes hit{0%,100%{transform:none}25%{transform:scale(1.250,.8)}50%{transform:translateY(-46px) scale(.9,1.150) rotate(8deg)}75%{transform:rotate(-8deg)}}
+.egg-ufo svg{animation:float 3s infinite ease-in-out}@keyframes float{50%{transform:translate(20px,-22px) rotate(-4deg)}}
+.egg-toilet.found .wc{transform:scaleX(.14);transform-origin:46px 0;transition:transform .3s}
+.pick{cursor:pointer;padding:0}.pick::after{content:"";position:absolute;inset:-14px}
+.pick svg{width:44px;height:auto;display:block;animation:spin 1.800s infinite linear}@keyframes spin{50%{transform:scaleX(.15)}}
+.pick.got{pointer-events:none;opacity:0;transform:translateY(-120px) scale(1.700);transition:.45s}
+.arch{height:440px;border:16px solid var(--ink);border-bottom:0;background:linear-gradient(var(--red),var(--red)) 0 0/100% 130px no-repeat;text-align:center}
+.arch b{display:block;font:400 92px/104px var(--metal);color:var(--yellow);text-shadow:4px 4px 0 var(--ink)}.arch span{font:400 26px var(--sign);background:var(--paper);border:5px solid var(--ink);padding:4px 16px;display:inline-block;transform:rotate(-3deg)}
+
+.hell #viewport{filter:contrast(1.500) saturate(2.200) hue-rotate(-35deg)}
+.quake #viewport{animation:quake .1s 7}@keyframes quake{25%{transform:translate(9px,-7px)}75%{transform:translate(-9px,7px)}}
+@media (prefers-reduced-motion:reduce){.fan,.egg svg,.pick svg{animation:none}}

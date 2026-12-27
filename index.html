@@ -1,0 +1,88 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>BIRTHDAY TOUR · The Friendship Road Trip</title>
+<meta name="description" content="Special Birthday Edition">
+<meta name="robots" content="noindex, nofollow">
+<meta name="theme-color" content="#120d14">
+<link rel="icon" href="assets/icon.svg" type="image/svg+xml">
+<link rel="preload" href="assets/fonts/metal-mania-latin-400-normal.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="css/base.css">
+<link rel="stylesheet" href="css/world.css">
+<link rel="stylesheet" href="css/finale.css">
+</head>
+<body class="intro zone1">
+
+<!-- ============ IL MONDO: disegnato da js/world.js ============ -->
+<main id="viewport" aria-label="Birthday Tour road trip">
+  <div id="sky"><i class="z1"></i><i class="z2"></i><i class="z3"></i><i class="z4"></i><i class="z5"></i></div>
+  <div class="halftone" aria-hidden="true"></div>
+  <div id="scene">
+    <div id="layers" aria-hidden="true"></div>
+    <div id="ground" aria-hidden="true"></div>
+    <div id="objects"></div>
+    <div id="bus"><div id="busArt"></div><i class="puff"></i><i class="puff"></i><i class="puff"></i></div>
+  </div>
+</main>
+
+<!-- ============ COPERTINA ============ -->
+<section id="cover" aria-labelledby="coverTitle">
+  <div class="poster">
+    <p class="edition">SPECIAL BIRTHDAY EDITION</p>
+    <h1 id="coverTitle"><span>BIRTHDAY</span><span>TOUR</span></h1>
+    <p class="sub">THE FRIENDSHIP ROAD TRIP</p>
+    <p class="star">STARRING <b data-friend></b> <small>2012 – 2024</small></p>
+  </div>
+  <button id="start" class="btn big">GET ON THE BUS</button>
+  <p class="tip">TURN IT UP! SOUND ON</p>
+</section>
+<div id="pass" aria-hidden="true"><b>VIP PASS</b><span data-friend></span><small>ALL AREAS</small></div>
+
+<!-- ============ COMANDI ============ -->
+<header id="hud" class="play">
+  <div id="year" aria-live="off">2012</div>
+  <nav id="map" aria-label="Tour stops"></nav>
+  <button id="passBtn" class="chip" aria-label="Open your backstage pass">
+    <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 22C7 18 2 9 4 5q8-4 16 0c2 4-3 13-8 17z"/></svg><span id="picks">0</span>
+    <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 2l3 7 7 .6-5.400 4.700 1.700 7.200L12 17.600 5.700 21.500l1.700-7.200L2 9.600 9 9z"/></svg><span id="eggs">0</span>
+  </button>
+  <button id="mute" class="chip" aria-pressed="false">SOUND ON</button>
+</header>
+<p id="tape" class="play"><span></span></p>
+<div id="bubble" role="status" aria-live="polite"><p></p></div>
+<div id="controls" class="play">
+  <button id="horn" class="btn">HONK!</button>
+  <button id="jump" class="btn">JUMP!</button>
+  <button id="gas" class="btn">GAS</button>
+  <button id="next" class="btn hot">NEXT STOP</button>
+</div>
+
+<!-- ============ FOTO INGRANDITA ============ -->
+<dialog id="lightbox" aria-label="Photo">
+  <figure><div id="lbImg"></div><figcaption id="lbCap"></figcaption></figure>
+  <div class="row"><button class="btn" id="lbPrev">BACK</button><button class="btn hot" id="lbClose">CLOSE</button><button class="btn" id="lbNext">NEXT</button></div>
+</dialog>
+
+<!-- ============ PASS: easter egg trovati ============ -->
+<dialog id="passDialog" aria-labelledby="passTitle">
+  <h2 id="passTitle" tabindex="-1">BACKSTAGE PASS</h2>
+  <p id="passCount"></p><ul id="eggList"></ul>
+  <div class="row"><button class="btn hot" id="passClose">BACK TO THE ROAD</button></div>
+</dialog>
+
+<!-- ============ PALCO FINALE: disegnato da js/finale.js ============ -->
+<section id="finale" hidden aria-label="The final surprise"></section>
+<div id="flash" aria-hidden="true"></div>
+<div id="booms" aria-hidden="true"></div>
+
+<noscript>Activa JavaScript para subir al autobús.</noscript>
+<script src="js/config.js"></script>
+<script src="js/art.js"></script>
+<script src="js/audio.js"></script>
+<script src="js/world.js"></script>
+<script src="js/finale.js"></script>
+<script src="js/main.js"></script>
+</body>
+</html>

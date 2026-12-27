@@ -1,0 +1,62 @@
+/* FINALE · palco notturno, pacco regalo, finestra video */
+#finale{position:fixed;inset:0;z-index:30;overflow:hidden;background:linear-gradient(#07040d,#2a1150 55%,#7a1f6b)}
+#finale>*{position:absolute}
+.fsky{inset:0}.fsky i{position:absolute;width:12px;height:12px;background:var(--paper);clip-path:polygon(50% 0,60% 40%,100% 50%,60% 60%,50% 100%,40% 60%,0 50%,40% 40%);animation:tw 2.400s infinite}
+@keyframes tw{50%{opacity:.2;transform:scale(.5)}}
+.truss{top:0;left:0;right:0;height:34px;display:flex;justify-content:space-around;background:repeating-linear-gradient(60deg,var(--ink) 0 6px,transparent 6px 20px),repeating-linear-gradient(-60deg,var(--ink) 0 6px,#4a4356 6px 20px);border-bottom:6px solid var(--ink)}
+.truss span{width:46px;height:34px;margin-top:26px;background:var(--yellow);border:5px solid var(--ink);position:relative;transform-origin:50% 0;animation:swing 4s infinite alternate ease-in-out;animation-delay:calc(var(--i)*-.9s)}
+.truss i{position:absolute;top:100%;left:50%;width:44vmin;height:95vh;margin-left:-22vmin;background:linear-gradient(rgba(255,240,150,.55),transparent 92%);clip-path:polygon(44% 0,56% 0,100% 100%,0 100%)}
+.truss span:nth-child(even) i{background:linear-gradient(rgba(255,70,110,.5),transparent 92%)}
+@keyframes swing{from{transform:rotate(-20deg)}to{transform:rotate(20deg)}}
+.banner{top:clamp(66px,11vh,110px);left:50%;transform:translateX(-50%) rotate(-1.500deg);background:var(--red);border:5px solid var(--ink);padding:.1em .5em;font:400 clamp(30px,7vmin,76px)/1.050 var(--metal);color:var(--paper);white-space:nowrap;box-shadow:7px 7px 0 var(--ink)}.banner b{font-weight:400}
+.tagwall em{position:absolute;font:400 clamp(17px,3.400vmin,38px) var(--hand);white-space:nowrap;color:var(--teal);opacity:.9}
+.tagwall{inset:0}.tagwall em:nth-child(1){left:5%;top:27%;transform:rotate(-9deg)}.tagwall em:nth-child(2){right:4%;top:24%;transform:rotate(7deg);color:var(--pink)}.tagwall em:nth-child(3){right:8%;top:33%;transform:rotate(-4deg);color:var(--yellow)}
+.deco{top:20%;width:clamp(36px,9vmin,90px);animation:zap 3s infinite}.deco svg{width:100%;height:auto}.d1{left:23%}.d2{right:25%;top:42%;animation-delay:-1.400s}
+@keyframes zap{0%,86%,94%{opacity:.35}88%,92%,100%{opacity:1}}
+.floor{left:0;right:0;bottom:0;height:27%;background:repeating-linear-gradient(90deg,#3a2430 0 70px,#2d1a26 70px 140px);border-top:8px solid var(--ink)}
+.stack{bottom:19%;width:clamp(100px,25vmin,300px)}.stack svg{width:100%;height:auto;display:block}.stack.l{left:max(-20px,3vw)}.stack.r{right:max(-20px,3vw)}
+.portrait .stack.l{left:-34px}.portrait .stack.r{right:-34px}
+.cone{transform-box:fill-box;transform-origin:center;animation:cone .43s infinite alternate}@keyframes cone{to{transform:scale(1.250)}}
+.smoke{left:0;right:0;bottom:15%;height:0}.smoke i{position:absolute;bottom:-60px;left:calc(var(--i)*16% - 8%);width:26vmin;height:15vmin;border-radius:50%;background:radial-gradient(rgba(243,233,210,.6),transparent 68%);animation:smoke 7s infinite ease-in-out alternate;animation-delay:calc(var(--i)*-1.300s)}
+@keyframes smoke{to{transform:translate(9vw,-7vh) scale(1.700)}}
+.crowd{left:0;right:0;bottom:-6px;height:clamp(70px,15vh,150px);background:center bottom/auto 420% repeat-x}
+.lines{top:clamp(150px,25vh,240px);left:50%;width:min(90vw,820px);margin-left:max(-45vw,-410px);text-align:center;font:400 clamp(22px,4.600vmin,44px)/1.150 var(--hand);color:var(--paper);text-shadow:3px 3px 0 var(--ink),-2px -2px 0 var(--ink),2px -2px 0 var(--ink),-2px 2px 0 var(--ink)}
+.lines.in{animation:pop .4s cubic-bezier(.3,1.600,.5,1)}
+.portrait .tagwall{display:none}
+
+/* PACCO */
+#gift{--g:clamp(190px,42vmin,400px);width:var(--g);height:calc(var(--g)*1.150);left:calc(50% - var(--g)/2);bottom:15%;animation:drop .9s cubic-bezier(.3,1.500,.5,1) both}
+@keyframes drop{from{transform:translateY(-110vh) rotate(-14deg)}}
+.g{position:absolute;inset:0;pointer-events:none}.g svg{width:100%;height:100%;overflow:visible;display:block}
+.back{z-index:1}#screen{z-index:2}.front{z-index:3}.lidw{z-index:4}
+#giftHit{position:absolute;inset:8% 6% 0;z-index:5;background:none;border:0}
+.ready:not(.opening) .g{animation:shiver 2.200s infinite}
+@keyframes shiver{0%,70%,100%{transform:none}74%,82%,90%{transform:rotate(-2.500deg) translateY(-6px)}78%,86%{transform:rotate(2.500deg)}}
+.glow{opacity:0}.opened .glow{opacity:1;transition:opacity .3s}
+.bow,.tail,.knot{transform-box:fill-box;transition:transform .8s cubic-bezier(.5,-.3,.8,1),opacity .8s}
+.bl{transform-origin:100% 100%}.br{transform-origin:0 100%}.tl{transform-origin:100% 0}.tr{transform-origin:0 0}.knot{transform-origin:center}
+.untie .bl{transform:rotate(-70deg) scale(1.300,.12)}.untie .br{transform:rotate(70deg) scale(1.300,.12)}
+.untie .tl{transform:rotate(50deg) scaleY(1.700)}.untie .tr{transform:rotate(-50deg) scaleY(1.700)}.untie .knot{transform:scale(0) rotate(90deg)}
+.untie .bow,.untie .tail{opacity:0;transition-delay:0s,.45s}
+.lid{transform-box:fill-box;transform-origin:100% 100%;transition:transform .7s cubic-bezier(.4,0,.6,1)}
+.lift .lid{transform:translateY(-46px) rotate(9deg)}
+.opened .lid{transform:translate(58%,-120%) rotate(120deg) scale(.8);opacity:0;transition:transform .8s,opacity .3s .5s}
+#open{left:50%;bottom:4%;white-space:nowrap;z-index:6;transform:translate(-50%,200%);transition:transform .4s cubic-bezier(.3,1.500,.5,1),background .1s}
+.ready #open{transform:translate(-50%,0) rotate(-1.500deg)}.opening #open{transform:translate(-50%,250%);visibility:hidden;transition:transform .3s,visibility 0s .3s}
+.opening #giftHit,.opening .lines{visibility:hidden}
+
+/* FINESTRA VIDEO */
+#screen{position:absolute;visibility:hidden;background:var(--ink);border:clamp(5px,1vmin,10px) solid var(--yellow);box-shadow:0 0 0 5px var(--ink),14px 14px 0 5px rgba(18,13,20,.7)}
+#screen.out{z-index:9}
+#screen video{width:100%;height:100%;object-fit:contain;display:block;background:#000}
+.novideo{display:none}#screen.missing .novideo{display:grid;place-items:center;position:absolute;inset:0;background:var(--yellow);font:400 20px var(--sign);text-align:center}
+#confetti{inset:0;width:100%;height:100%;pointer-events:none;z-index:8}
+#gift{z-index:7}.playing #gift{animation:none}
+.outro{left:0;right:0;bottom:max(2.500vh,env(safe-area-inset-bottom));z-index:9;text-align:center;color:var(--paper);padding:0 14px;transform:translateY(130%);visibility:hidden;transition:transform .7s 1.200s cubic-bezier(.3,1.300,.5,1),visibility 0s 1.200s}
+.playing .outro{transform:none;visibility:visible}
+.outro h2{font:400 clamp(26px,5.600vmin,58px)/1 var(--metal);color:var(--yellow);text-shadow:4px 4px 0 var(--ink)}
+.outro p{font-size:clamp(15px,2.600vmin,22px);margin:6px 0 12px;text-shadow:2px 2px 0 var(--ink)}
+.playing .front,.playing .back,.playing .lidw,.playing .crowd,.playing .banner,.playing .deco{opacity:0;transition:opacity .5s}
+#finale::after{content:"";position:absolute;inset:0;background:#07040d;opacity:0;pointer-events:none;transition:opacity .8s;z-index:5}.playing#finale::after{opacity:.72}
+@media (max-height:480px){.outro p{margin:2px 0 6px}.outro .btn{min-height:44px;padding:6px 12px}.lines{top:84px}.banner{top:44px}.tagwall{display:none}#gift{bottom:19%}}
+@media (prefers-reduced-motion:reduce){.truss span,.smoke i,.cone,.deco,.fsky i,.ready .g{animation:none!important}}
