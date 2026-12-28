@@ -8,7 +8,7 @@
     <div class="fsky" aria-hidden="true">${Array.from({ length: 46 }, (_, i) => `<i style="left:${(i * 37.7) % 100}%;top:${(i * 23.3) % 58}%;animation-delay:${-(i % 7) * .4}s"></i>`).join("")}</div>
     <div class="truss" aria-hidden="true">${[0, 1, 2, 3, 4, 5].map(i => `<span style="--i:${i}"><i></i></span>`).join("")}</div>
     <div class="banner" aria-hidden="true"><b>BIRTHDAY TOUR</b></div>
-    <div class="tagwall" aria-hidden="true"><em>LOUD &amp; PROUD</em><em>PUNK'S NOT OLD</em><em>12 YEARS, NO BRAKES</em></div>
+    <div class="tagwall" aria-hidden="true"><em>LOUD &amp; PROUD</em><em>PUNK'S NOT OLD</em><em>14 YEARS, NO BRAKES</em></div>
     <div class="deco d1" aria-hidden="true">${ART.bolt("#ffd60a")}</div><div class="deco d2" aria-hidden="true">${ART.bolt("#ffd60a")}</div>
     <div class="floor" aria-hidden="true"></div>
     <div class="stack l" aria-hidden="true">${ART.stack}</div><div class="stack r" aria-hidden="true">${ART.stack}</div>

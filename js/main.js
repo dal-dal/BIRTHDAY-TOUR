@@ -29,6 +29,6 @@
       box.querySelector("ul").innerHTML = bad.map(b => `<li>${b.src}</li>`).join("");
     });
     const jump = document.createElement("button"); jump.className = "btn"; jump.textContent = "SALTA AL FINALE";
-    jump.onclick = async () => { box.remove(); await board(); World.skipTo(World.max - 500); World.driveTo(World.max); }; box.append(jump);
+    jump.onclick = async () => { box.remove(); if (window.Ticket) Ticket.skip(); await board(); World.skipTo(World.max - 500); World.driveTo(World.max); }; box.append(jump);
   }
 })();

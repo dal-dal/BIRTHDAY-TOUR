@@ -22,6 +22,7 @@ Per aggiungere una foto: mettila in `assets/photos/` (JPG, non HEIC) e copia una
 | `index.html` | struttura, copertina, comandi |
 | `js/config.js` | **testi, foto, musica, video** |
 | `js/art.js` | tutte le illustrazioni SVG |
+| `js/ticket.js` | **busta iniziale**: durata del conto alla rovescia, anni e frasi |
 | `js/world.js` | strada, guida, tappe, segreti |
 | `js/finale.js` | palco, pacco, finestra video |
 | `js/audio.js` | colonna sonora ed effetti |

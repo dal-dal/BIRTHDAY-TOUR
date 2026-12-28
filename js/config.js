@@ -96,12 +96,12 @@ window.TOUR = {
   /* Frasi che appaiono sul palco, una dopo l'altra */
   stageLines: [
     "¡BUENAS NOCHES, IGNASI!",
-    "Doce años de carretera caben en un autobús.",
+    "Catorce años de carretera caben en un autobús.",
     "Tu regalo no cabía. Por eso está aquí."
   ],
 
   /* Dedica mostrata sotto il video */
   finalTitle: "¡FELIZ CUMPLEAÑOS, IGNASI!",
-  finalText:  "Doce años de gira y todavía picas. Te quiero, amigo.",
+  finalText:  "Catorce años de gira y todavía picas. Te quiero, amigo.",
   allEggs:    "Has encontrado todos los secretos. Eres leyenda oficial de la gira."
 };
